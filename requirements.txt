@@ -1,0 +1,8 @@
+# Additional installable dependencies for this project.
+#
+# The judge environment already provides torch 2.12.0+cu126 and
+# transformers 5.15.1, so nothing extra is required to run submission.py.
+#
+# Local development (CPU, no GPU) uses:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+#   pip install transformers pytest
