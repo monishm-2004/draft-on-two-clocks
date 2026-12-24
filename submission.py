@@ -24,6 +24,9 @@ class Context(Protocol):
     max_active: int
 
 
+from engine import make_engine as _make_engine
+
+
 def make_engine(context: Context, variant: Literal["optimized", "ablation"]) -> Engine:
     """Use context.target, context.device, context.eos_id and context.max_active."""
-    raise NotImplementedError("Implement the optimized and ablation variants.")
+    return _make_engine(context, variant)
