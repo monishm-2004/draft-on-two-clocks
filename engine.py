@@ -42,7 +42,7 @@ def _cache_kv(cache):
     # legacy tuple/list of (keys, values) pairs
     return [(pair[0], pair[1]) for pair in cache]
 
-
+#Hugging Face models (model.generate() or model.forward(past_key_values=...)) won't accept a raw list[tuple[Tensor, Tensor]] directly in modern versions. They require a Cache object.
 def _make_cache(kv_list):
     """Build a ``DynamicCache`` from a list of ``(keys, values)`` tensors."""
     if DynamicCache is None:  # pragma: no cover
@@ -114,7 +114,7 @@ class RequestState:
 # Engine
 # ---------------------------------------------------------------------------
 class Engine:
-    def __init__(self, context, variant: Literal["optimized", "ablation", "baseline"]):
+    def __init__(self, context, variant: Literal["optimized", "ablation", "baseline"]): #literal is type hint that restricts variant to on of those list values 
         if variant not in ("optimized", "ablation", "baseline"):
             raise ValueError(f"unknown variant: {variant!r}")
         self.target = context.target
@@ -127,10 +127,10 @@ class Engine:
         self.active: dict[str, RequestState] = {}
 
     # -- driver entry point -------------------------------------------------
-    def step(self, arrivals, emit: Callable[[str, int], None]) -> None:
+    def step(self, arrivals, emit: Callable[[str, int], None]) -> None: #emit is a callable function that takes a request_id and a token and does something with them (like sending them to the output)
         # 1. Absorb newly released requests.
         for request in arrivals:
-            self.queue.append(RequestState(request))
+            self.queue.append(RequestState(request))    
 
         # 2. Admit FIFO up to max_active.
         while len(self.active) < self.max_active and self.queue:
