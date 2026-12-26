@@ -19,6 +19,20 @@ python benchmark/setup_t4.py
 
 This script removes Colab’s potentially incompatible TorchAudio package (not required for text inference), installs the pinned requirements including TorchVision, and verifies the Qwen2 import and a CUDA tensor operation. The Colab notebook runs the same setup script. If the check fails, stop before collecting GPU timings. Implement your own target-only baseline and practice replay around the published driver contract. Choose the internal layout and tools for your engine.
 
+## Run the practice experiment
+
+After preparing `public-inputs.json` and setting up the T4 environment, run:
+
+```bash
+python run_practice.py --inputs public-inputs.json --out results/practice.json
+```
+
+This runs the public Burst and Streaming Pressure workloads for the `baseline`, `optimized`, and `ablation` variants (three trials each), checks every token against the oracle, and writes `results/practice.json` plus a metrics summary in `results/practice_summary.json`. For a CPU-only smoke test on the tiny model:
+
+```bash
+python run_practice.py --tiny --inputs public-inputs.json --out /tmp/practice.json
+```
+
 ## Evaluation scope
 
 The supplied pair is for practice. Official judging uses four private traces per benchmark family, with varied valid inputs and arrivals, with a scoring split of 70 numerical / 20 report / 10 live points. Read the evaluation envelope in the problem statement and aggregation rules in the scoring document. You do not need private fixtures to prepare a valid submission.
